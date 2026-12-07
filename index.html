@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ciphera CTF — 24 Hour Capture the Flag | Thiran 2027</title>
+  <meta name="description" content="Ciphera CTF: a 24-hour Capture the Flag at Sri Eshwar College of Engineering, Coimbatore. 28–29 January 2027. Crack the Code. Capture the Flag.">
+  <meta name="theme-color" content="#030705">
+  <meta property="og:title" content="Ciphera CTF — Crack the Code. Capture the Flag.">
+  <meta property="og:description" content="24-hour CTF · 28–29 Jan 2027 · SECE Coimbatore · ₹35,000 prize pool">
+  <meta property="og:image" content="/assets/og.jpg">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;900&family=Rajdhani:wght@500;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+  <script src="/main.js" defer></script>
+</head>
+<body>
+
+  <!-- original "iron sentinel" mask artwork, reused below -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <linearGradient id="steel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#eef3f2"/><stop offset=".35" stop-color="#8d9a99"/>
+        <stop offset=".6" stop-color="#c6cfce"/><stop offset="1" stop-color="#323d3c"/>
+      </linearGradient>
+      <symbol id="sentinel" viewBox="0 0 200 240">
+        <path fill="#0a3b25" d="M100 4 183 62 192 178 150 236H50L8 178 17 62Z"/>
+        <path fill="url(#steel)" d="M100 30 122 62 160 48 156 150 128 206 100 224 72 206 44 150 40 48 78 62Z"/>
+        <path fill="#0d1413" d="M52 100 100 120 148 100 140 126 100 142 60 126Z"/>
+        <path fill="none" stroke="#1b2524" stroke-width="3" d="M100 30V112M44 150 78 160 100 186 122 160 156 150M100 186V224"/>
+        <path fill="#d4a537" d="M100 62 108 78 100 96 92 78Z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div id="loader" aria-hidden="true">
+    <svg class="loader-mask"><use href="#sentinel"/></svg>
+    <p id="loader-text">DECRYPTING SOVEREIGN CHANNEL</p>
+    <div class="loader-bar"><i id="loader-fill"></i></div>
+  </div>
+
+  <canvas id="bg" aria-hidden="true"></canvas>
+  <canvas id="fx" aria-hidden="true"></canvas>
+  <div class="aura" aria-hidden="true"></div>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"><i></i></div>
+  <div id="cursor-dot" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a class="brand" href="#top"><svg><use href="#sentinel"/></svg><span>CIPHERA</span></a>
+    <nav aria-label="Sections">
+      <a href="#decree">Decree</a>
+      <a href="#trials">Trials</a>
+      <a href="#bounty">Bounty</a>
+      <a href="#siege">Siege</a>
+      <a href="#envoys">Contact</a>
+    </nav>
+    <a class="btn btn-small magnetic register" href="https://thiran.sece.ac.in/hackathons/ciphera-ctf-24-hours-ctf">Register</a>
+  </header>
+
+  <main id="top">
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Thiran 2027 · Sri Eshwar College of Engineering</p>
+        <h1 class="title" aria-label="Ciphera CTF">
+          <span class="word" data-split>CIPHERA</span>
+          <span class="word word-ctf" data-split>CTF</span>
+        </h1>
+        <p class="tagline" data-scramble>Crack the Code. Capture the Flag.</p>
+        <p class="lede">Twenty-four hours. One fortress of ciphers. Breach it before the iron monarch notices you.</p>
+
+        <div class="countdown" id="countdown" role="timer" aria-label="Time until the event starts">
+          <div><b data-unit="d">00</b><span>Days</span></div>
+          <div><b data-unit="h">00</b><span>Hours</span></div>
+          <div><b data-unit="m">00</b><span>Mins</span></div>
+          <div><b data-unit="s">00</b><span>Secs</span></div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn magnetic register" href="https://thiran.sece.ac.in/hackathons/ciphera-ctf-24-hours-ctf">Register Now</a>
+          <a class="btn btn-ghost magnetic" href="#decree">Read the Decree</a>
+        </div>
+        <p class="meta">28 – 29 January 2027 · 9:00 AM to 9:00 AM · Coimbatore</p>
+      </div>
+
+      <div class="hero-art" data-depth="18">
+        <svg class="runes" viewBox="0 0 400 400" aria-hidden="true">
+          <g class="ring ring-a">
+            <circle cx="200" cy="200" r="196"/><circle cx="200" cy="200" r="168"/>
+            <path id="rune-path" fill="none" stroke="none" d="M200 18a182 182 0 1 1-.1 0"/>
+            <text><textPath href="#rune-path" textLength="1140">ᚲᛁᛈᚺᛖᚱᚨ ✦ 0x43 0x54 0x46 ✦ ᚲᚱᚨᚲᚲ ᚦᛖ ᚲᛟᛞᛖ ✦ CAPTURE THE FLAG ✦ ᛞᛟᛗ ✦</textPath></text>
+          </g>
+          <g class="ring ring-b">
+            <path d="M200 40 339 280H61Z"/><path d="M200 360 61 120H339Z"/><circle cx="200" cy="200" r="92"/>
+          </g>
+        </svg>
+        <figure class="portrait" id="portrait">
+          <img src="/assets/doom-throne.webp" width="800" height="1200" alt="Cosplayer as Doctor Doom in a green hood and steel gauntlet">
+          <i class="eye eye-l"></i><i class="eye eye-r"></i>
+          <span class="portrait-glare"></span>
+        </figure>
+        <p class="quote" id="quote">“Hover, mortal. I am watching.”</p>
+      </div>
+
+      <a class="scroll-hint" href="#decree" aria-label="Scroll down"><i></i></a>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track"><span>CRYPTOGRAPHY ✦ EXPLOITATION ✦ INVESTIGATION ✦ CAPTURE THE FLAG ✦ 24 HOURS ✦ </span></div>
+    </div>
+
+    <section class="stats">
+      <div class="stat reveal"><b data-count="24">0</b><span>Hours non-stop</span></div>
+      <div class="stat reveal"><b data-count="35000" data-prefix="₹">0</b><span>Prize pool</span></div>
+      <div class="stat reveal"><b data-count="400" data-prefix="₹">0</b><span>Day pass · lunch included</span></div>
+      <div class="stat reveal"><b>2–4</b><span>Members per team</span></div>
+    </section>
+
+    <section id="decree" class="split">
+      <div class="reveal">
+        <p class="eyebrow">01 · The Decree</p>
+        <h2 data-scramble>Hear the Sovereign</h2>
+        <p class="big">An immersive cybersecurity challenge where participants investigate digital vulnerabilities, crack cryptographic puzzles, exploit security loopholes and capture hidden flags through hands-on problem-solving.</p>
+        <dl class="facts">
+          <div><dt>Venue</dt><dd><a href="https://maps.app.goo.gl/bSpLuPZaHAeWHSTN8" target="_blank" rel="noopener">Sri Eshwar College of Engineering, Coimbatore ↗</a></dd></div>
+          <div><dt>Organised by</dt><dd>CSE (Cyber Security)</dd></div>
+          <div><dt>Eligibility</dt><dd>UG / PG engineering students from recognised colleges</dd></div>
+          <div><dt>Teams</dt><dd>2 to 4 members · cross-department and inter-college allowed</dd></div>
+          <div><dt>Bring</dt><dd>A valid college ID card (mandatory for entry)</dd></div>
+          <div><dt>Pass</dt><dd>₹400 one-day pass · veg / non-veg lunch included</dd></div>
+        </dl>
+      </div>
+      <figure class="frame tilt reveal">
+        <img src="/assets/doom-hero.webp" width="900" height="1161" loading="lazy" alt="Close view of a Doctor Doom cosplay with steel mask and gold clasps">
+      </figure>
+    </section>
+
+    <section id="trials">
+      <p class="eyebrow center">02 · The Trials</p>
+      <h2 class="center" data-scramble>Four Gates of the Fortress</h2>
+      <div class="cards">
+        <article class="card tilt reveal"><span class="glyph">⌕</span><h3>Investigate</h3><p>Hunt down digital vulnerabilities hiding in plain sight.</p><code>$ recon --silent</code></article>
+        <article class="card tilt reveal"><span class="glyph">⚿</span><h3>Decrypt</h3><p>Crack cryptographic puzzles guarding the inner vault.</p><code>$ decrypt vault.enc</code></article>
+        <article class="card tilt reveal"><span class="glyph">⚡</span><h3>Exploit</h3><p>Turn security loopholes into your way through the walls.</p><code>$ ./breach.sh</code></article>
+        <article class="card tilt reveal"><span class="glyph">⚑</span><h3>Capture</h3><p>Seize the hidden flags and claim your place on the board.</p><code>CIPHERA{...}</code></article>
+      </div>
+    </section>
+
+    <section id="vault">
+      <div class="terminal reveal">
+        <div class="term-head"><i></i><i></i><i></i><span>warm-up.sh — just for fun, no points</span></div>
+        <div class="term-body">
+          <p>&gt; Intercepted transmission from the castle:</p>
+          <p class="cipher" id="cipher"></p>
+          <p>&gt; Decode it and speak the flag.</p>
+          <form id="flag-form" autocomplete="off">
+            <label for="flag-input">flag:</label>
+            <input id="flag-input" spellcheck="false" placeholder="CIPHERA{...}">
+            <button type="submit">Submit</button>
+            <button type="button" id="hint">Hint</button>
+          </form>
+          <p id="flag-out" role="status"></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="bounty">
+      <p class="eyebrow center">03 · The Bounty</p>
+      <h2 class="center" data-scramble>Tribute to the Victorious</h2>
+      <div class="podium">
+        <article class="prize second tilt reveal"><span>II</span><b data-count="10000" data-prefix="₹">0</b><p>Second Prize</p></article>
+        <article class="prize first tilt reveal"><span>I</span><b data-count="20000" data-prefix="₹">0</b><p>First Prize</p></article>
+        <article class="prize third tilt reveal"><span>III</span><b data-count="5000" data-prefix="₹">0</b><p>Third Prize</p></article>
+      </div>
+    </section>
+
+    <section id="siege">
+      <p class="eyebrow center">04 · The Siege</p>
+      <h2 class="center" data-scramble>Order of Battle</h2>
+      <ol class="timeline">
+        <li class="reveal"><time>28 Jan · 9:00 AM</time><h3>The gates open</h3><p>Report to SECE with your college ID. The 24-hour clock starts.</p></li>
+        <li class="reveal"><time>Round 1</time><h3>Evaluation Round</h3><p>Prove your worth. Solve, exploit, and collect flags.</p></li>
+        <li class="reveal"><time>29 Jan · 9:00 AM</time><h3>The siege ends</h3><p>Flags are counted and the victors are named.</p></li>
+      </ol>
+    </section>
+
+    <section id="banner">
+      <p class="eyebrow center">05 · The Proclamation</p>
+      <h2 class="center" data-scramble>The Official Banner</h2>
+      <button class="poster tilt reveal" id="poster" type="button" aria-label="Enlarge the event banner">
+        <img src="/assets/ciphera-banner.webp" width="1080" height="1080" loading="lazy" alt="Ciphera CTF banner: 24 hour hackathon, 28 and 29 January 2027, prizes 20,000, 10,000 and 5,000, knowledge partners OWASP and WiCyS">
+      </button>
+      <p class="center partners">Knowledge Partners — <b>OWASP</b> · <b>WiCyS</b></p>
+    </section>
+
+    <section id="archives">
+      <p class="eyebrow center">06 · Royal Archives</p>
+      <h2 class="center" data-scramble>Faces of the Monarch</h2>
+      <div class="gallery">
+        <figure class="tilt reveal"><img src="/assets/doom-regal.webp" width="800" height="1200" loading="lazy" alt="Doctor Doom cosplay standing before a blue backdrop"><figcaption>Kneel.</figcaption></figure>
+        <figure class="tilt reveal wide"><img src="/assets/doom-reach.webp" width="1100" height="733" loading="lazy" alt="Doctor Doom cosplay raising both armoured hands"><figcaption>Your firewall amuses me.</figcaption></figure>
+        <figure class="tilt reveal"><img src="/assets/doom-hero.webp" width="900" height="1161" loading="lazy" alt="Doctor Doom cosplay close-up"><figcaption>Impress me.</figcaption></figure>
+      </div>
+    </section>
+
+    <section id="envoys">
+      <p class="eyebrow center">07 · Royal Envoys</p>
+      <h2 class="center" data-scramble>Send Word</h2>
+      <div class="contacts">
+        <a class="card tilt reveal" href="tel:+919003424361"><small>Faculty Coordinator</small><h3>Ms. B. Suchithra</h3><p>AP / CSE (Cyber Security)</p><code>+91 90034 24361</code></a>
+        <a class="card tilt reveal" href="tel:+916381926572"><small>Student Coordinator</small><h3>Mr. R. Suryaganthan</h3><p>Ciphera CTF team</p><code>+91 63819 26572</code></a>
+      </div>
+    </section>
+
+    <section class="final">
+      <h2 data-scramble>Will you bow, or breach?</h2>
+      <a class="btn btn-huge magnetic register" href="https://thiran.sece.ac.in/hackathons/ciphera-ctf-24-hours-ctf">Register Now</a>
+    </section>
+  </main>
+
+  <footer>
+    <p>Ciphera CTF · Thiran 2027 · Sri Eshwar College of Engineering</p>
+    <p class="fine">Unofficial fan-inspired theme. Doctor Doom is a trademark of Marvel; this event is not affiliated with or endorsed by Marvel or Disney.</p>
+    <p class="fine">Cosplay photos via Wikimedia Commons, cropped/resized:
+      <a href="https://commons.wikimedia.org/wiki/File:WonderCon_2017_-_Doctor_Doom_Cosplay.jpg">WonderCon 2017</a> by William Tung (<a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>) ·
+      <a href="https://commons.wikimedia.org/wiki/File:Doctor_Doom_Cosplayer_at_the_2024_Comic-Con_International.jpg">Comic-Con 2024</a> by William Tung (<a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>) ·
+      <a href="https://commons.wikimedia.org/wiki/File:Doctor_Doom_Cosplayer_at_the_2023_Comic-Con_International.jpg">Comic-Con 2023</a> by William Tung (<a href="https://creativecommons.org/licenses/by-sa/2.0">CC BY-SA 2.0</a>) ·
+      <a href="https://commons.wikimedia.org/wiki/File:Cosplay_of_Doctor_Doom_at_GalaxyCon_Richmond_2020_(49667269166).jpg">GalaxyCon 2020</a> by Super Festivals (<a href="https://creativecommons.org/licenses/by/2.0">CC BY 2.0</a>)
+    </p>
+    <p class="fine">Secret: type <kbd>doom</kbd> anywhere. Hold the mouse button to charge.</p>
+  </footer>
+
+  <dialog id="lightbox"><img src="/assets/ciphera-banner.webp" alt="Ciphera CTF banner, full size"><form method="dialog"><button>Close ✕</button></form></dialog>
+  <div id="portal" aria-hidden="true"></div>
+</body>
+</html>
